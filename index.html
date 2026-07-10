@@ -6,10 +6,10 @@
 
     <title>NISHAN | Digital Marketing Manager</title>
 
-    <!-- Google Font -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -33,7 +33,6 @@
             --gradient: linear-gradient(135deg, #1565ff 0%, #0a2f8f 100%);
             --gradient-light: linear-gradient(135deg, #e8f0ff 0%, #f0f4ff 100%);
 
-            --shadow: 0 8px 32px rgba(21, 101, 255, 0.10);
             --shadow-card: 0 4px 24px rgba(21, 101, 255, 0.09);
             --shadow-lg: 0 20px 60px rgba(21, 101, 255, 0.16);
 
@@ -54,10 +53,8 @@
             --text-muted: #6668a0;
 
             --border: rgba(21, 101, 255, 0.18);
-
             --gradient-light: linear-gradient(135deg, #0d1225 0%, #0a0e1a 100%);
 
-            --shadow: 0 8px 32px rgba(0, 0, 0, 0.30);
             --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25);
             --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
         }
@@ -110,10 +107,7 @@
             border-radius: 20px;
         }
 
-        /* =========================
-           COMMON
-        ========================== */
-
+        /* Common */
         .container {
             width: min(1200px, 100%);
             margin: 0 auto;
@@ -143,7 +137,6 @@
             color: var(--primary);
             font-size: 0.85rem;
             font-weight: 600;
-            letter-spacing: 0.4px;
             background: rgba(21, 101, 255, 0.08);
             border: 1px solid rgba(21, 101, 255, 0.15);
             border-radius: 50px;
@@ -196,16 +189,6 @@
             transition: var(--transition);
         }
 
-        .btn-primary {
-            background: var(--gradient);
-            box-shadow: 0 6px 25px rgba(21, 101, 255, 0.35);
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 10px 35px rgba(21, 101, 255, 0.48);
-            transform: translateY(-3px);
-        }
-
         .btn-whatsapp {
             background: linear-gradient(135deg, #25d366, #128c7e);
             box-shadow: 0 6px 25px rgba(37, 211, 102, 0.30);
@@ -226,12 +209,20 @@
             transform: translateY(-3px);
         }
 
+        .btn-primary {
+            background: var(--gradient);
+            box-shadow: 0 6px 25px rgba(21, 101, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 35px rgba(21, 101, 255, 0.48);
+            transform: translateY(-3px);
+        }
+
         .fade-up {
             opacity: 0;
             transform: translateY(30px);
-            transition:
-                opacity 0.7s ease,
-                transform 0.7s ease;
+            transition: opacity 0.7s ease, transform 0.7s ease;
         }
 
         .fade-up.visible {
@@ -239,10 +230,7 @@
             transform: translateY(0);
         }
 
-        /* =========================
-           HEADER
-        ========================== */
-
+        /* Header */
         .header {
             position: fixed;
             top: 0;
@@ -256,11 +244,6 @@
             transition: var(--transition);
         }
 
-        /*
-            Important:
-            Header එක scroll කරන විට පේන සුදු ඉර
-            ඉවත් කිරීම සඳහා border-bottom: none කර ඇත.
-        */
         .header.scrolled {
             padding: 8px 0;
             background: var(--bg-card);
@@ -448,10 +431,7 @@
             background: rgba(21, 101, 255, 0.10);
         }
 
-        /* =========================
-           HERO
-        ========================== */
-
+        /* Hero */
         .hero {
             position: relative;
             display: flex;
@@ -465,6 +445,7 @@
         .hero-content {
             position: relative;
             z-index: 2;
+            width: 100%;
             max-width: 720px;
             text-align: center;
         }
@@ -642,7 +623,6 @@
             overflow: hidden;
             border: 4px solid var(--bg);
             border-radius: 50%;
-            background: var(--gradient);
             box-shadow: 0 12px 42px rgba(21, 101, 255, 0.32);
         }
 
@@ -731,10 +711,150 @@
             flex-wrap: wrap;
         }
 
-        /* =========================
-           SLIDER
-        ========================== */
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 700px;
+            margin: 32px auto 0;
+        }
 
+        .stat-card {
+            position: relative;
+            min-height: 185px;
+            padding: 25px 18px;
+            overflow: hidden;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.74);
+            border: 1px solid rgba(21, 101, 255, 0.12);
+            border-radius: 22px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .stat-card {
+            background: rgba(20, 25, 50, 0.78);
+        }
+
+        .stat-card::before {
+            position: absolute;
+            top: -45px;
+            right: -35px;
+            width: 130px;
+            height: 130px;
+            content: "";
+            background: rgba(21, 101, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(21, 101, 255, 0.28);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+        }
+
+        .stat-icon {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 10px;
+            color: var(--primary);
+            font-size: 1.25rem;
+            background: rgba(21, 101, 255, 0.10);
+            border-radius: 14px;
+        }
+
+        .stat-number {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            color: var(--primary);
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .stat-suffix {
+            margin-left: 2px;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            position: relative;
+            z-index: 1;
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        /* Trust Proof */
+        .trust-proof {
+            max-width: 380px;
+            margin: 30px auto 0;
+            padding: 16px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .trust-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .trust-title i {
+            color: #22c55e;
+        }
+
+        .trust-subtitle {
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+            font-family: "Noto Sans Sinhala", "Poppins", sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .trust-image-frame {
+            padding: 5px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark),
+                var(--primary-light)
+            );
+            border-radius: 17px;
+            box-shadow: 0 8px 25px rgba(21, 101, 255, 0.25);
+        }
+
+        .trust-image-frame img {
+            display: block;
+            width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            background: white;
+            border-radius: 13px;
+        }
+
+        /* Slider */
         .slider-section {
             position: relative;
             padding: 78px 0 70px;
@@ -921,10 +1041,7 @@
             }
         }
 
-        /* =========================
-           ABOUT
-        ========================== */
-
+        /* About */
         .about-card {
             max-width: 720px;
             margin: 0 auto;
@@ -980,10 +1097,7 @@
             text-align: center;
         }
 
-        /* =========================
-           SERVICES
-        ========================== */
-
+        /* Services */
         .services-card {
             max-width: 720px;
             margin: 0 auto;
@@ -1071,10 +1185,7 @@
             font-size: 0.83rem;
         }
 
-        /* =========================
-           COURSES
-        ========================== */
-
+        /* Courses */
         .courses-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1128,10 +1239,7 @@
             border-radius: 50px;
         }
 
-        /* =========================
-           YOUTUBE SERVICES
-        ========================== */
-
+        /* YouTube */
         .youtube-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1171,10 +1279,7 @@
             font-size: 0.88rem;
         }
 
-        /* =========================
-           WHY CHOOSE ME
-        ========================== */
-
+        /* Features */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -1213,10 +1318,7 @@
             font-weight: 600;
         }
 
-        /* =========================
-           CONTACT
-        ========================== */
-
+        /* Contact */
         .contact-wrapper {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
@@ -1330,10 +1432,7 @@
             box-shadow: 0 0 0 4px rgba(21, 101, 255, 0.10);
         }
 
-        /* =========================
-           FOOTER
-        ========================== */
-
+        /* Footer */
         .footer {
             padding: 60px 0 30px;
             color: white;
@@ -1420,10 +1519,7 @@
             font-size: 0.82rem;
         }
 
-        /* =========================
-           FLOATING BUTTONS
-        ========================== */
-
+        /* Floating Buttons */
         .floating-buttons {
             position: fixed;
             right: 30px;
@@ -1460,10 +1556,7 @@
             background: linear-gradient(135deg, #0088cc, #005a8c);
         }
 
-        /* =========================
-           TOAST
-        ========================== */
-
+        /* Toast */
         .toast {
             position: fixed;
             top: 100px;
@@ -1506,10 +1599,7 @@
             font-weight: 500;
         }
 
-        /* =========================
-           RESPONSIVE
-        ========================== */
-
+        /* Responsive */
         @media (max-width: 1024px) {
             .features-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -1609,6 +1699,11 @@
                 height: 50px;
                 font-size: 1.15rem;
             }
+
+            .trust-proof {
+                max-width: 330px;
+                margin-top: 26px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1649,6 +1744,27 @@
                 gap: 8px;
             }
 
+            .stats-grid {
+                gap: 12px;
+            }
+
+            .stat-card {
+                min-height: 155px;
+                padding: 20px 10px;
+            }
+
+            .stat-number {
+                font-size: 1.75rem;
+            }
+
+            .stat-suffix {
+                font-size: 1.35rem;
+            }
+
+            .stat-label {
+                font-size: 0.76rem;
+            }
+
             .toast {
                 right: 16px;
                 left: 16px;
@@ -1657,8 +1773,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             *,
-            *::before,
-            *::after {
+            *::before {
                 scroll-behavior: auto !important;
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
@@ -1749,6 +1864,7 @@
         </div>
 
         <div class="hero-content">
+
             <div class="hero-avatar-wrapper fade-up">
                 <div class="hero-avatar-ring"></div>
 
@@ -1779,6 +1895,7 @@
                 professional online courses from Colombo, Sri Lanka.
             </p>
 
+            <!-- Contact Buttons -->
             <div class="hero-buttons fade-up">
                 <a
                     href="https://wa.me/94743066234"
@@ -1799,6 +1916,89 @@
                     <i class="fab fa-telegram-plane"></i>
                     Telegram
                 </a>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid fade-up">
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        <span class="counter" data-target="5000">1</span>
+                        <span class="stat-suffix">+</span>
+                    </div>
+
+                    <div class="stat-label">
+                        Happy Customers
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        <span class="counter" data-target="30">1</span>
+                        <span class="stat-suffix">+</span>
+                    </div>
+
+                    <div class="stat-label">
+                        Services
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        <span class="counter" data-target="100">1</span>
+                        <span class="stat-suffix">%</span>
+                    </div>
+
+                    <div class="stat-label">
+                        Satisfaction Rate
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        <span class="counter" data-target="15">1</span>
+                        <span class="stat-suffix">+</span>
+                    </div>
+
+                    <div class="stat-label">
+                        Online Courses
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Verification Photo -->
+            <div class="trust-proof fade-up">
+                <div class="trust-title">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>To ensure trust</span>
+                </div>
+
+                <p class="trust-subtitle">
+                    විශ්වාසය තහවුරු කිරීම සඳහා
+                </p>
+
+                <div class="trust-image-frame">
+                    <img
+                        src="https://i.postimg.cc/0QqY95Dw/20260710-222232.jpg"
+                        alt="විශ්වාසය තහවුරු කිරීම සඳහා"
+                    >
+                </div>
             </div>
         </div>
     </section>
@@ -1981,7 +2181,6 @@
 
             <div class="about-card glass-card fade-up">
                 <div class="about-info">
-
                     <div class="about-item">
                         <div class="about-item-icon">
                             <i class="fas fa-user"></i>
@@ -2396,13 +2595,7 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>
-                        <span
-                            style="
-                                display: inline-flex;
-                                align-items: center;
-                                gap: 10px;
-                            "
-                        >
+                        <span style="display: inline-flex; align-items: center; gap: 10px;">
                             <span
                                 style="
                                     padding: 6px 12px;
@@ -2516,10 +2709,7 @@
     </div>
 
     <script>
-        /* =========================
-           THEME TOGGLE
-        ========================== */
-
+        /* Theme Toggle */
         const body = document.body;
         const themeToggle = document.getElementById("themeToggle");
         const themeIcon = themeToggle.querySelector("i");
@@ -2544,10 +2734,7 @@
             setTheme(!body.hasAttribute("data-theme"));
         });
 
-        /* =========================
-           HEADER SCROLL EFFECT
-        ========================== */
-
+        /* Header Scroll */
         const header = document.getElementById("header");
 
         function updateHeader() {
@@ -2560,10 +2747,7 @@
 
         updateHeader();
 
-        /* =========================
-           MOBILE MENU
-        ========================== */
-
+        /* Mobile Menu */
         const hamburger = document.getElementById("hamburger");
         const mobileMenu = document.getElementById("mobileMenu");
 
@@ -2571,8 +2755,9 @@
             hamburger.classList.toggle("active");
             mobileMenu.classList.toggle("active");
 
-            const menuIsOpen = mobileMenu.classList.contains("active");
-            body.style.overflow = menuIsOpen ? "hidden" : "";
+            body.style.overflow = mobileMenu.classList.contains("active")
+                ? "hidden"
+                : "";
         });
 
         mobileMenu.querySelectorAll("a").forEach((link) => {
@@ -2583,10 +2768,7 @@
             });
         });
 
-        /* =========================
-           ACTIVE NAVIGATION
-        ========================== */
-
+        /* Active Navigation */
         const sections = document.querySelectorAll("section[id]");
         const navLinks = document.querySelectorAll(".nav-links a");
 
@@ -2621,10 +2803,7 @@
 
         updateActiveNavigation();
 
-        /* =========================
-           FADE-UP ANIMATION
-        ========================== */
-
+        /* Fade-Up Animation */
         const fadeElements = document.querySelectorAll(".fade-up");
 
         const animationObserver = new IntersectionObserver(
@@ -2649,10 +2828,66 @@
             animationObserver.observe(element);
         });
 
-        /* =========================
-           CONTACT FORM
-        ========================== */
+        /* Number Count-Up Animation */
+        const counters = document.querySelectorAll(".counter");
 
+        function animateCounter(counter) {
+            const target = Number(counter.dataset.target);
+            const startValue = 1;
+            const duration = 1700;
+            let startTime = null;
+
+            function updateCounter(currentTime) {
+                if (!startTime) {
+                    startTime = currentTime;
+                }
+
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                // Smooth ease-out animation
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                const currentValue = Math.floor(
+                    startValue + (target - startValue) * easedProgress
+                );
+
+                counter.textContent = currentValue.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = target.toLocaleString();
+                }
+            }
+
+            requestAnimationFrame(updateCounter);
+        }
+
+        const counterObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+
+                        if (!counter.dataset.started) {
+                            counter.dataset.started = "true";
+                            animateCounter(counter);
+                        }
+
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            },
+            {
+                threshold: 0.5
+            }
+        );
+
+        counters.forEach((counter) => {
+            counterObserver.observe(counter);
+        });
+
+        /* Contact Form */
         const contactForm = document.getElementById("contactForm");
         const toast = document.getElementById("toast");
 
@@ -2667,10 +2902,7 @@
             }, 3000);
         });
 
-        /* =========================
-           SMOOTH INFINITE SLIDER
-        ========================== */
-
+        /* Smooth Infinite Slider */
         const sliderTrack = document.getElementById("sliderTrack");
         const sliderCounter = document.getElementById("sliderCounter");
         const sliderDotsContainer = document.getElementById("sliderDots");
@@ -2693,7 +2925,6 @@
 
         let currentSlide = 1;
         let autoplayTimer = null;
-
         const autoplayDelay = 5000;
 
         for (let index = 0; index < totalSlides; index++) {
@@ -2719,7 +2950,8 @@
             sliderDotsContainer.appendChild(dot);
         }
 
-        const sliderDots = sliderDotsContainer.querySelectorAll(".slider-dot");
+        const sliderDots =
+            sliderDotsContainer.querySelectorAll(".slider-dot");
 
         function getRealSlideIndex() {
             if (currentSlide === 0) {
@@ -2736,7 +2968,8 @@
         function updateSliderUI() {
             const realIndex = getRealSlideIndex();
 
-            sliderCounter.textContent = `${realIndex + 1} / ${totalSlides}`;
+            sliderCounter.textContent =
+                `${realIndex + 1} / ${totalSlides}`;
 
             sliderDots.forEach((dot, index) => {
                 dot.classList.toggle("active", index === realIndex);
@@ -2818,6 +3051,7 @@
         sliderContainer.addEventListener("mouseenter", stopAutoplay);
         sliderContainer.addEventListener("mouseleave", startAutoplay);
 
+        /* Touch Swipe */
         let touchStartX = 0;
         let touchEndX = 0;
 
@@ -2850,6 +3084,7 @@
             { passive: true }
         );
 
+        /* Mouse Drag */
         let mouseStartX = 0;
         let isDragging = false;
 
@@ -2889,6 +3124,7 @@
             }
         });
 
+        /* Keyboard Control */
         document.addEventListener("keydown", (event) => {
             if (event.key === "ArrowRight") {
                 nextSlide();
